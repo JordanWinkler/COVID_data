@@ -1,0 +1,39 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+.stat-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.stat-list li:last-child {
+  border-bottom: none;
+}
+
+.stat-label {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.stat-value {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #212529;
+}
+
+#lookupBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.table th {
+  white-space: nowrap;
+}
