@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commercial Lease Rent Roll Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Commercial Lease Rent Roll Builder</h1>
+    <p class="subtitle">Enter one or more leases and generate a monthly rent roll projection.</p>
+
+    <section class="card">
+      <h2>Lease Input</h2>
+      <form id="lease-form">
+        <div class="grid">
+          <label>
+            Tenant Name
+            <input id="tenantName" required placeholder="Acme Logistics" />
+          </label>
+          <label>
+            Suite / Unit
+            <input id="suite" required placeholder="Suite 210" />
+          </label>
+          <label>
+            Lease Start Date
+            <input id="startDate" type="date" required />
+          </label>
+          <label>
+            Lease End Date
+            <input id="endDate" type="date" required />
+          </label>
+          <label>
+            Starting Monthly Base Rent ($)
+            <input id="baseRent" type="number" min="0" step="0.01" required placeholder="6500" />
+          </label>
+          <label>
+            Annual Escalation (%)
+            <input id="escalation" type="number" min="0" step="0.01" value="3" />
+          </label>
+          <label>
+            Monthly CAM Charges ($)
+            <input id="cam" type="number" min="0" step="0.01" value="0" />
+          </label>
+          <label>
+            Monthly NNN / OpEx Reimbursement ($)
+            <input id="nnn" type="number" min="0" step="0.01" value="0" />
+          </label>
+          <label>
+            Free Rent (Months at Lease Start)
+            <input id="freeRentMonths" type="number" min="0" step="1" value="0" />
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit">Add Lease</button>
+          <button type="button" id="clear-form" class="secondary">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Leases Added</h2>
+      <div id="lease-empty">No leases yet.</div>
+      <table id="lease-table" class="hidden">
+        <thead>
+          <tr>
+            <th>Tenant</th>
+            <th>Suite</th>
+            <th>Term</th>
+            <th>Base Rent</th>
+            <th>Escalation</th>
+            <th>OpEx</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="actions">
+        <button id="generate-roll" type="button">Generate Rent Roll</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Rent Roll Output</h2>
+      <div id="roll-empty">Generate a rent roll to see monthly schedule.</div>
+      <div id="roll-summary" class="summary hidden"></div>
+      <div class="table-wrap hidden" id="roll-wrap">
+        <table id="roll-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Tenant</th>
+              <th>Suite</th>
+              <th>Base Rent</th>
+              <th>CAM</th>
+              <th>NNN/OpEx</th>
+              <th>Total Rent</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button id="download-csv" type="button" class="secondary">Download CSV</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
